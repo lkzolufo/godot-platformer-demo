@@ -27,6 +27,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Assemble and verify Godot resource pack
+        if: hashFiles('web/parts/checksum') != ''
+        working-directory: web
+        run: |
+          cat parts/index.pck.[0-9][0-9][0-9] > index.pck
+          sha256sum -c parts/checksum
+          mv parts "$RUNNER_TEMP/game-parts"
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
